@@ -1,7 +1,25 @@
 import React from 'react';
+import styled from 'styled-components';
+
+const AnimationWrapper = styled.div`
+  width: 100%;
+  max-width: 420px;
+  justify-self: end;
+  pointer-events: none;
+
+  .BgAnimation__svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  @media ${(props) => props.theme.breakpoints.md} {
+    display: none;
+  }
+`;
 
 const BackgroundAnimation = () => (
-  <div>
+  <AnimationWrapper aria-hidden="true">
     <svg
       className="BgAnimation__svg"
       viewBox="0 0 602 602"
@@ -27,203 +45,155 @@ const BackgroundAnimation = () => (
           id="path_2"
         />
       </g>
-      <ellipse
-        cx="295.027"
-        cy="193.118"
-        transform="translate(-295.027 -193.118)"
-        rx="1.07306"
-        ry="1.07433"
-        fill="#945DD6"
-      >
-        <animateMotion dur="10s" repeatCount="indefinite" rotate="auto">
-          <mpath xlinkHref="#path_2" />
-        </animateMotion>
-      </ellipse>
-      <path
-        d="M294.685 193.474L268.932 219.258"
-        transform="translate(-294.685 -193.474) rotate(45 294.685 193.474)"
-        stroke="url(#paint3_linear)"
-      >
-        <animateMotion dur="10s" repeatCount="indefinite" rotate="auto">
-          <mpath xlinkHref="#path_2" />
-        </animateMotion>
-      </path>
-      <ellipse
-        cx="295.027"
-        cy="193.118"
-        transform="translate(-295.027 -193.118)"
-        rx="1.07306"
-        ry="1.07433"
-        fill="#46737"
-      >
-        <animateMotion
-          dur="5s"
-          begin="1"
-          repeatCount="indefinite"
-          rotate="auto"
+      <g className="BgAnimation__motion">
+        <ellipse
+          cx="295.027"
+          cy="193.118"
+          transform="translate(-295.027 -193.118)"
+          rx="1.07306"
+          ry="1.07433"
+          fill="#945DD6"
         >
-          <mpath xlinkHref="#path_2" />
-        </animateMotion>
-      </ellipse>
-      <path
-        d="M294.685 193.474L268.932 219.258"
-        transform="translate(-294.685 -193.474) rotate(45 294.685 193.474)"
-        stroke="url(#paint7_linear)"
-      >
-        <animateMotion
-          dur="5s"
-          begin="1"
-          repeatCount="indefinite"
-          rotate="auto"
+          <animateMotion dur="10s" repeatCount="indefinite" rotate="auto">
+            <mpath xlinkHref="#path_2" />
+          </animateMotion>
+        </ellipse>
+        <path
+          d="M294.685 193.474L268.932 219.258"
+          transform="translate(-294.685 -193.474) rotate(45 294.685 193.474)"
+          stroke="url(#paint3_linear)"
         >
-          <mpath xlinkHref="#path_2" />
-        </animateMotion>
-      </path>
-      <ellipse
-        cx="476.525"
-        cy="363.313"
-        rx="1.07433"
-        ry="1.07306"
-        transform="translate(-476.525 -363.313) rotate(90 476.525 363.313)"
-        fill="#945DD6"
-      >
-        <animateMotion dur="10s" repeatCount="indefinite" rotate="auto">
-          <mpath xlinkHref="#path_0" />
-        </animateMotion>
-      </ellipse>
-      <path
-        d="M476.171 362.952L450.417 337.168"
-        transform="translate(-476.525 -363.313) rotate(-45 476.171 362.952)"
-        stroke="url(#paint4_linear)"
-      >
-        <animateMotion dur="10s" repeatCount="indefinite" rotate="auto">
-          <mpath xlinkHref="#path_0" />
-        </animateMotion>
-      </path>
-      <ellipse
-        cx="382.164"
-        cy="155.029"
-        rx="1.07433"
-        ry="1.07306"
-        transform="translate(-382.164 -155.029) rotate(90 382.164 155.029)"
-        fill="#F46737"
-      >
-        <animateMotion
-          dur="10s"
-          begin="1"
-          repeatCount="indefinite"
-          rotate="auto"
+          <animateMotion dur="10s" repeatCount="indefinite" rotate="auto">
+            <mpath xlinkHref="#path_2" />
+          </animateMotion>
+        </path>
+        <ellipse
+          cx="295.027"
+          cy="193.118"
+          transform="translate(-295.027 -193.118)"
+          rx="1.07306"
+          ry="1.07433"
+          fill="#F46737"
         >
-          <mpath xlinkHref="#path_0" />
-        </animateMotion>
-      </ellipse>
-      <path
-        d="M381.81 154.669L356.057 128.885"
-        transform="translate(-381.81 -154.669) rotate(-45 381.81 154.669)"
-        stroke="url(#paint5_linear)"
-      >
-        <animateMotion
-          dur="10s"
-          begin="1"
-          repeatCount="indefinite"
-          rotate="auto"
+          <animateMotion dur="5s" begin="1" repeatCount="indefinite" rotate="auto">
+            <mpath xlinkHref="#path_2" />
+          </animateMotion>
+        </ellipse>
+        <path
+          d="M294.685 193.474L268.932 219.258"
+          transform="translate(-294.685 -193.474) rotate(45 294.685 193.474)"
+          stroke="url(#paint7_linear)"
         >
-          <mpath xlinkHref="#path_0" />
-        </animateMotion>
-      </path>
-      <ellipse
-        cx="333.324"
-        cy="382.691"
-        rx="1.07306"
-        ry="1.07433"
-        transform="translate(-333.324 -382.691) rotate(-180 333.324 382.691)"
-        fill="#F46737"
-      >
-        <animateMotion
-          dur="5s"
-          begin="0"
-          repeatCount="indefinite"
-          rotate="auto"
+          <animateMotion dur="5s" begin="1" repeatCount="indefinite" rotate="auto">
+            <mpath xlinkHref="#path_2" />
+          </animateMotion>
+        </path>
+        <ellipse
+          cx="476.525"
+          cy="363.313"
+          rx="1.07433"
+          ry="1.07306"
+          transform="translate(-476.525 -363.313) rotate(90 476.525 363.313)"
+          fill="#945DD6"
         >
-          <mpath xlinkHref="#path_1" />
-        </animateMotion>
-      </ellipse>
-      <path
-        d="M333.667 382.335L359.42 356.551"
-        transform="scale(-1 1) translate(-333.667 -382.335) rotate(45 333.667 382.335)"
-        stroke="url(#paint6_linear)"
-      >
-        <animateMotion
-          dur="5s"
-          begin="0"
-          repeatCount="indefinite"
-          rotate="auto"
+          <animateMotion dur="10s" repeatCount="indefinite" rotate="auto">
+            <mpath xlinkHref="#path_0" />
+          </animateMotion>
+        </ellipse>
+        <path
+          d="M476.171 362.952L450.417 337.168"
+          transform="translate(-476.525 -363.313) rotate(-45 476.171 362.952)"
+          stroke="url(#paint4_linear)"
         >
-          <mpath xlinkHref="#path_1" />
-        </animateMotion>
-      </path>
-      <ellipse
-        cx="165.524"
-        cy="93.9596"
-        rx="1.07306"
-        ry="1.07433"
-        transform="translate(-165.524 -93.9596)"
-        fill="#F46737"
-      >
-        <animateMotion
-          dur="10s"
-          begin="3"
-          repeatCount="indefinite"
-          rotate="auto"
+          <animateMotion dur="10s" repeatCount="indefinite" rotate="auto">
+            <mpath xlinkHref="#path_0" />
+          </animateMotion>
+        </path>
+        <ellipse
+          cx="382.164"
+          cy="155.029"
+          rx="1.07433"
+          ry="1.07306"
+          transform="translate(-382.164 -155.029) rotate(90 382.164 155.029)"
+          fill="#F46737"
         >
-          <mpath xlinkHref="#path_0" />
-        </animateMotion>
-      </ellipse>
-      <path
-        d="M165.182 94.3159L139.429 120.1"
-        transform="translate(-165.182 -94.3159) rotate(45 165.182 94.3159)"
-        stroke="url(#paint7_linear)"
-      >
-        <animateMotion
-          dur="10s"
-          begin="3"
-          repeatCount="indefinite"
-          rotate="auto"
+          <animateMotion dur="10s" begin="1" repeatCount="indefinite" rotate="auto">
+            <mpath xlinkHref="#path_0" />
+          </animateMotion>
+        </ellipse>
+        <path
+          d="M381.81 154.669L356.057 128.885"
+          transform="translate(-381.81 -154.669) rotate(-45 381.81 154.669)"
+          stroke="url(#paint5_linear)"
         >
-          <mpath xlinkHref="#path_0" />
-        </animateMotion>
-      </path>
-      <ellipse
-        cx="476.525"
-        cy="363.313"
-        rx="1.07433"
-        ry="1.07306"
-        transform="translate(-476.525 -363.313) rotate(90 476.525 363.313)"
-        fill="#13ADC7"
-      >
-        <animateMotion
-          dur="12s"
-          begin="4"
-          repeatCount="indefinite"
-          rotate="auto"
+          <animateMotion dur="10s" begin="1" repeatCount="indefinite" rotate="auto">
+            <mpath xlinkHref="#path_0" />
+          </animateMotion>
+        </path>
+        <ellipse
+          cx="333.324"
+          cy="382.691"
+          rx="1.07306"
+          ry="1.07433"
+          transform="translate(-333.324 -382.691) rotate(-180 333.324 382.691)"
+          fill="#F46737"
         >
-          <mpath xlinkHref="#path_0" />
-        </animateMotion>
-      </ellipse>
-      <path
-        d="M476.171 362.952L450.417 337.168"
-        transform="translate(-476.525 -363.313) rotate(-45 476.171 362.952)"
-        stroke="url(#paint11_linear)"
-      >
-        <animateMotion
-          dur="12s"
-          begin="4"
-          repeatCount="indefinite"
-          rotate="auto"
+          <animateMotion dur="5s" begin="0" repeatCount="indefinite" rotate="auto">
+            <mpath xlinkHref="#path_1" />
+          </animateMotion>
+        </ellipse>
+        <path
+          d="M333.667 382.335L359.42 356.551"
+          transform="scale(-1 1) translate(-333.667 -382.335) rotate(45 333.667 382.335)"
+          stroke="url(#paint6_linear)"
         >
-          <mpath xlinkHref="#path_0" />
-        </animateMotion>
-      </path>
+          <animateMotion dur="5s" begin="0" repeatCount="indefinite" rotate="auto">
+            <mpath xlinkHref="#path_1" />
+          </animateMotion>
+        </path>
+        <ellipse
+          cx="165.524"
+          cy="93.9596"
+          rx="1.07306"
+          ry="1.07433"
+          transform="translate(-165.524 -93.9596)"
+          fill="#F46737"
+        >
+          <animateMotion dur="10s" begin="3" repeatCount="indefinite" rotate="auto">
+            <mpath xlinkHref="#path_0" />
+          </animateMotion>
+        </ellipse>
+        <path
+          d="M165.182 94.3159L139.429 120.1"
+          transform="translate(-165.182 -94.3159) rotate(45 165.182 94.3159)"
+          stroke="url(#paint7_linear)"
+        >
+          <animateMotion dur="10s" begin="3" repeatCount="indefinite" rotate="auto">
+            <mpath xlinkHref="#path_0" />
+          </animateMotion>
+        </path>
+        <ellipse
+          cx="476.525"
+          cy="363.313"
+          rx="1.07433"
+          ry="1.07306"
+          transform="translate(-476.525 -363.313) rotate(90 476.525 363.313)"
+          fill="#13ADC7"
+        >
+          <animateMotion dur="12s" begin="4" repeatCount="indefinite" rotate="auto">
+            <mpath xlinkHref="#path_0" />
+          </animateMotion>
+        </ellipse>
+        <path
+          d="M476.171 362.952L450.417 337.168"
+          transform="translate(-476.525 -363.313) rotate(-45 476.171 362.952)"
+          stroke="url(#paint11_linear)"
+        >
+          <animateMotion dur="12s" begin="4" repeatCount="indefinite" rotate="auto">
+            <mpath xlinkHref="#path_0" />
+          </animateMotion>
+        </path>
+      </g>
       <defs>
         <radialGradient
           id="paint0_radial"
@@ -314,39 +284,6 @@ const BackgroundAnimation = () => (
           <stop offset="1" stopColor="#F46737" stopOpacity="0" />
         </linearGradient>
         <linearGradient
-          id="paint8_linear"
-          x1="414.367"
-          y1="301.156"
-          x2="439.435"
-          y2="276.118"
-          gradientUnits="userSpaceOnUse"
-        >
-          <stop stopColor="#13ADC7" />
-          <stop offset="1" stopColor="#13ADC7" stopOpacity="0" />
-        </linearGradient>
-        <linearGradient
-          id="paint9_linear"
-          x1="515.943"
-          y1="288.238"
-          x2="541.339"
-          y2="291.454"
-          gradientUnits="userSpaceOnUse"
-        >
-          <stop stopColor="#13ADC7" />
-          <stop offset="1" stopColor="#13ADC7" stopOpacity="0" />
-        </linearGradient>
-        <linearGradient
-          id="paint10_linear"
-          x1="117.001"
-          y1="230.619"
-          x2="117.36"
-          y2="258.193"
-          gradientUnits="userSpaceOnUse"
-        >
-          <stop stopColor="#945DD6" />
-          <stop offset="1" stopColor="#945DD6" stopOpacity="0" />
-        </linearGradient>
-        <linearGradient
           id="paint11_linear"
           x1="476.529"
           y1="363.31"
@@ -359,7 +296,7 @@ const BackgroundAnimation = () => (
         </linearGradient>
       </defs>
     </svg>
-  </div>
+  </AnimationWrapper>
 );
 
 export default BackgroundAnimation;

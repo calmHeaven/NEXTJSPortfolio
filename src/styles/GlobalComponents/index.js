@@ -1,252 +1,284 @@
-import styled from 'styled-components'
+import styled from 'styled-components';
 
-export const Section = styled.section`
-  display: ${(props) => props.grid ? "grid" : "flex" };
-  flex-direction: ${(props) => props.row ? "row" : "column" };
-  padding: ${(props) => props.nopadding ? "0" : "32px 48px 0" } ;
+export const Section = styled.section.withConfig({
+  shouldForwardProp: (prop) => !['grid', 'row', 'nopadding', 'hero'].includes(prop),
+})`
+  display: ${(props) => (props.grid ? 'grid' : 'flex')};
+  flex-direction: ${(props) => (props.row ? 'row' : 'column')};
+  width: 100%;
+  max-width: ${(props) => (props.nopadding ? '100%' : props.theme.spacing.containerMax)};
+  padding: ${(props) =>
+    props.nopadding
+      ? '0'
+      : props.hero
+      ? '40px 48px 56px'
+      : `${props.theme.spacing.sectionDesktop} ${props.theme.spacing.padDesktop} 0`};
   margin: 0 auto;
-  max-width: 1040px;
-  box-sizing: content-box;
+  box-sizing: border-box;
   position: relative;
-  overflow: hidden;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: ${(props) => (props.grid ? 'minmax(0, 1.2fr) minmax(0, 0.8fr)' : 'none')};
+  align-items: ${(props) => (props.grid ? 'center' : 'stretch')};
+  gap: ${(props) => (props.grid ? '32px' : '0')};
+  scroll-margin-top: 88px;
+
+  @media ${(props) => props.theme.breakpoints.lg} {
+    grid-template-columns: ${(props) => (props.grid ? 'minmax(0, 1.25fr) minmax(0, 0.75fr)' : 'none')};
+  }
 
   @media ${(props) => props.theme.breakpoints.md} {
-    padding: 24px 48px 0;
+    padding: ${(props) =>
+      props.nopadding
+        ? '0'
+        : props.hero
+        ? '28px 32px 40px'
+        : `${props.theme.spacing.sectionTablet} ${props.theme.spacing.padTablet} 0`};
     flex-direction: column;
+    grid-template-columns: ${(props) => (props.grid ? 'minmax(0, 1fr)' : 'none')};
+    gap: ${(props) => (props.grid ? '0' : '0')};
   }
 
   @media ${(props) => props.theme.breakpoints.sm} {
-    padding: ${(props) => props.nopadding ? "0" : "16px 16px 0" } ;
-
-    width: calc(100vw - 32px);
-    flex-direction: column;
+    padding: ${(props) =>
+      props.nopadding
+        ? '0'
+        : props.hero
+        ? '20px 20px 32px'
+        : `${props.theme.spacing.sectionMobile} ${props.theme.spacing.padMobile} 0`};
   }
-`
 
-export const SectionTitle = styled.h2`
+  @media ${(props) => props.theme.breakpoints.xs} {
+    padding: ${(props) =>
+      props.nopadding
+        ? '0'
+        : props.hero
+        ? '16px 16px 28px'
+        : `36px ${props.theme.spacing.padSmall} 0`};
+  }
+`;
+
+export const SectionHeader = styled.div`
+  margin-bottom: 36px;
+
+  @media ${(props) => props.theme.breakpoints.md} {
+    margin-bottom: 28px;
+  }
+
+  @media ${(props) => props.theme.breakpoints.sm} {
+    margin-bottom: 24px;
+  }
+`;
+
+export const SectionTitle = styled.h2.withConfig({
+  shouldForwardProp: (prop) => !['main', 'center'].includes(prop),
+})`
   font-weight: 800;
-  font-size: ${(props) => props.main ? '65px' : '56px'};
-  line-height: ${(props) => props.main ? '72px' : '56px'};
-  width: max-content;
+  font-size: ${(props) => (props.main ? '56px' : '44px')};
+  line-height: ${(props) => (props.main ? '1.14' : '1.2')};
+  letter-spacing: -0.02em;
+  width: fit-content;
   max-width: 100%;
-  background: linear-gradient(121.57deg, #FFFFFF 18.77%, rgba(255, 255, 255, 0.66) 60.15%);
+  background: linear-gradient(121.57deg, #ffffff 18.77%, rgba(255, 255, 255, 0.72) 60.15%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  margin-bottom: 16px;
-  padding: ${(props) => props.main ? '58px 0 16px' : '0'};
-
-  @media ${props => props.theme.breakpoints.md}{
-    font-size: ${(props) => props.main ? '56px' : '48px'};
-    line-height: ${(props) => props.main ? '56px' : '48px'};
-    margin-bottom: 12px;
-    padding: ${(props) => props.main ? '40px 0 12px' : '0'};
-  }
-
-  @media ${props => props.theme.breakpoints.sm}{
-    font-size: 32px;
-    line-height: 40px;
-    font-size: ${(props) => props.main ? '28px' : '32px'};
-    line-height: ${(props) => props.main ? '32px' : '40px'};
-    margin-bottom: 8px;
-    padding: ${(props) => props.main ? '16px 0 8px' : '0'};
-    max-width: 100%;
-  }
-`
-
-export const SectionText = styled.p`
-  max-width: 800px;
-  font-size: 24px;
-  line-height: 40px;
-  font-weight: 300;
-  padding-bottom: 3.6rem;
-  color: rgba(255, 255, 255, 0.5);
+  margin-top: ${(props) => (props.main ? '0' : '18px')};
+  margin-bottom: 14px;
+  padding: ${(props) => (props.main ? '12px 0 4px' : '0')};
 
   @media ${(props) => props.theme.breakpoints.md} {
-    max-width: 670px;
-    font-size: 20px;
-    line-height: 32px;
-    padding-bottom: 24px;
+    font-size: ${(props) => (props.main ? '44px' : '36px')};
+    margin-top: ${(props) => (props.main ? '0' : '16px')};
+    margin-bottom: 12px;
   }
 
   @media ${(props) => props.theme.breakpoints.sm} {
-    font-size: 16px;
-    line-height: 24px;
-    padding-bottom: 16px;
+    font-size: ${(props) => (props.main ? '34px' : '28px')};
+    margin-top: ${(props) => (props.main ? '0' : '14px')};
+    margin-bottom: 10px;
   }
-`
 
-export const SectionDivider = styled.div`
+  @media ${(props) => props.theme.breakpoints.xs} {
+    font-size: ${(props) => (props.main ? '30px' : '25px')};
+  }
+`;
 
-  width: 64px;
-  height: 6px;
-  border-radius: 10px;
-  background-color: #fff;
-  background: ${(props) => props.colorAlt ? 
-    'linear-gradient(270deg, #F46737 0%, #945DD6 100%)' :
-    'linear-gradient(270deg, #13ADC7 0%, #945DD6 100%)'};
-
-    margin: ${(props) => props.divider ? "4rem 0" : "" };
+export const SectionText = styled.p`
+  max-width: 720px;
+  font-size: 19px;
+  line-height: 1.7;
+  font-weight: 400;
+  color: ${(props) => props.theme.colors.textSecondary};
 
   @media ${(props) => props.theme.breakpoints.md} {
-    width: 48px;
+    font-size: 17px;
+    line-height: 1.65;
+  }
+
+  @media ${(props) => props.theme.breakpoints.sm} {
+    font-size: 15.5px;
+    line-height: 1.65;
+  }
+`;
+
+export const SectionDivider = styled.div.withConfig({
+  shouldForwardProp: (prop) => !['colorAlt', 'divider'].includes(prop),
+})`
+  width: 64px;
+  height: 5px;
+  border-radius: 10px;
+  background: ${(props) =>
+    props.colorAlt
+      ? 'linear-gradient(270deg, #F46737 0%, #945DD6 100%)'
+      : 'linear-gradient(270deg, #13ADC7 0%, #945DD6 100%)'};
+  margin: ${(props) => (props.divider ? '3.2rem 0' : '0')};
+
+  @media ${(props) => props.theme.breakpoints.md} {
+    width: 52px;
     height: 4px;
   }
 
   @media ${(props) => props.theme.breakpoints.sm} {
-    width: 32px;
-    height: 2px;
+    width: 44px;
+    height: 4px;
   }
-`
-export const SectionSubText = styled.p`
-  max-width: 800px;
-  font-weight: 300;
-  font-size: 18px;
-  line-height: 32px;
-  color: rgba(255, 255, 255, 0.75);
+`;
 
-@media ${(props) => props.theme.breakpoints.md} {
-    max-width: 672px;
+export const SectionSubText = styled.p`
+  max-width: 760px;
+  font-weight: 400;
+  font-size: 17px;
+  line-height: 1.65;
+  color: ${(props) => props.theme.colors.textSecondary};
+
+  @media ${(props) => props.theme.breakpoints.md} {
     font-size: 16px;
-    line-height: 25px;
   }
 
   @media ${(props) => props.theme.breakpoints.sm} {
-    font-size: 14px;
-    line-height: 22px;
+    font-size: 14.5px;
   }
-`
-export const SecondaryBtn = styled.button`
-  color: #FFF;
-  background: none;
-  border: 1px solid rgba(255, 255, 255, 0.33);
-  box-sizing: border-box;
+`;
+
+export const SecondaryBtn = styled.a`
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.28);
   border-radius: 999px;
-  padding: 16px 24px;
+  height: 52px;
+  padding: 0 26px;
   font-weight: 600;
-  font-size: 18px;
-  line-height: 16px;
+  font-size: 16px;
+  line-height: 1;
   width: fit-content;
-  margin-top: 32px;
-  margin-bottom: 80px;
   cursor: pointer;
-  transition: 0.4s ease;
-  &:focus {
-    outline: none;
-  }
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
 
   &:hover {
     color: #0f1624;
-    background: #fff;
-    border: 1px solid #fff;
+    background: #ffffff;
+    border-color: #ffffff;
   }
 
   &:active {
-    background: #e0e4eb;
-    border: 1px solid #304169;
-    box-shadow: inset 0px 2px 1px rgba(46, 49, 55, 0.15), inset 0px 0px 4px rgba(20, 20, 55, 0.3);
-  }
-
-  @media ${(props) => props.theme.breakpoints.md}{
-    margin-top: 24px; 
-    margin-bottom: 64px;
-    padding: 16px 24px;
-    width: fit-content;
-    font-size: 20px;
-    line-height: 20px;
+    transform: translateY(1px);
   }
 
   @media ${(props) => props.theme.breakpoints.sm} {
-    margin-top: 16px;
-    margin-bottom: 40px;
-    padding: 8px 16px;
     width: 100%;
-    font-size: 14px;
-    line-height: 16px;
+    height: 48px;
+    font-size: 15px;
+    padding: 0 20px;
   }
-`
+`;
 
-export const ButtonBack = styled.div`
-  width: ${({ alt }) => alt ? '150px' : '262px'};
-  height: ${({ alt }) => alt ? '52px' : '64px'};
-  border-radius: 50px;
-  font-size: ${({ alt }) => alt ? '20px' : '24px'};
+export const ButtonBack = styled.div.withConfig({
+  shouldForwardProp: (prop) => !['alt', 'form', 'disabled'].includes(prop),
+})`
+  width: ${({ alt }) => (alt ? '160px' : '200px')};
+  height: 52px;
+  border-radius: 999px;
+  font-size: 16px;
   font-weight: 600;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  margin: ${({ alt, form }) => (alt || form) ? '0' : '0 0 80px'};
+  margin: 0;
   color: #fff;
-  background: ${({ alt }) => alt ? 'linear-gradient(270deg, #ff622e 0%, #B133FF 100%)' : 'linear-gradient(270deg, #00DBD8 0%, #B133FF 100%)'};
+  background: ${({ alt }) =>
+    alt
+      ? 'linear-gradient(270deg, #ff622e 0%, #B133FF 100%)'
+      : 'linear-gradient(270deg, #00DBD8 0%, #B133FF 100%)'};
   cursor: pointer;
-  transition: 0.5s ease;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
   position: relative;
   overflow: hidden;
-  opacity: ${({ disabled }) => disabled ? '.5' : '1'};
+  opacity: ${({ disabled }) => (disabled ? '.5' : '1')};
+  flex-shrink: 0;
 
-  @media ${(props) => props.theme.breakpoints.md} {
-    width: ${({ alt }) => alt ? '150px' : '184px'};
-    height: ${({ alt }) => alt ? '52px' : '48px'};
-    font-size: ${({ alt }) => alt ? '20px' : '16px'};
-    margin-bottom: ${({ alt }) => alt ? '0' : '64px'};
+  &:hover {
+    box-shadow: 0 6px 22px rgba(19, 173, 199, 0.28);
   }
 
   @media ${(props) => props.theme.breakpoints.sm} {
     width: 100%;
-    height: 32px;
-    font-size: 14px;
-    margin-bottom: ${({ alt }) => alt ? '0' : '32px'};
+    height: 48px;
+    font-size: 15px;
   }
-`
+`;
 
-export const ButtonFront = styled.button`
+export const ButtonFront = styled.button.withConfig({
+  shouldForwardProp: (prop) => !['alt', 'disabled'].includes(prop),
+})`
   border: none;
-  border-radius: 50px;
+  border-radius: 999px;
   color: #fff;
-  display: flex;
+  display: inline-flex;
+  gap: 8px;
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
-  background: ${({ alt }) => alt ? 'linear-gradient(270deg, #F46737 0%, #945DD6 100%)' : 'linear-gradient(270deg, #13ADC7 0%, #945DD6 100%)'};
-  opacity: ${({ disabled }) => disabled ? '.5' : '1'};
-  transition: .4s ease;
-  font-size: ${({ alt }) => alt ? '20px' : '24px'};
+  padding: 0 24px;
+  background: ${({ alt }) =>
+    alt
+      ? 'linear-gradient(270deg, #F46737 0%, #945DD6 100%)'
+      : 'linear-gradient(270deg, #13ADC7 0%, #945DD6 100%)'};
+  opacity: ${({ disabled }) => (disabled ? '.5' : '1')};
+  transition: opacity 0.3s ease;
+  font-size: 16px;
   font-weight: 600;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  box-shadow: ${({ disabled }) => disabled ? 'inset 0px 2px 1px rgba(46, 49, 55, 0.15), inset 0px 0px 4px rgba(20, 20, 55, 0.3)' : 'none'};
+  text-decoration: none;
 
   &:hover {
     opacity: 0;
   }
-  &:focus {
-    outline: none;
+
+  &:focus-visible {
+    opacity: 1;
+    outline: 2px solid #ffffff;
+    outline-offset: -3px;
   }
+
   &:active {
     opacity: 1;
-    box-shadow: inset 0px 2px 1px rgba(46, 49, 55, 0.15), inset 0px 0px 4px rgba(20, 20, 55, 0.3);
-  }
-
-  &:disabled{
-    background: linear-gradient(270deg, #00DBD8 0%, #B133FF 100%);
-    opacity: 0.5;
-    box-shadow: inset 0px 2px 1px rgba(46, 49, 55, 0.15), inset 0px 0px 4px rgba(20, 20, 55, 0.3);
-  }
-
-  @media ${(props) => props.theme.breakpoints.md} {
-    font-size: ${({ alt }) => alt ? '20px' : '16px'};
   }
 
   @media ${(props) => props.theme.breakpoints.sm} {
-    font-size: 14px;
+    font-size: 15px;
   }
-`
+`;
 
-export const LinkContainer = styled.div`
-  margin-left: ${({ large }) => large ? '24px' : '16px'};
+export const LinkContainer = styled.div.withConfig({
+  shouldForwardProp: (prop) => prop !== 'large',
+})`
+  margin-left: ${({ large }) => (large ? '24px' : '16px')};
   transition: 0.3s ease;
   justify-content: center;
   border-radius: 50px;
@@ -254,28 +286,29 @@ export const LinkContainer = styled.div`
 
   &:hover {
     background-color: #212d45;
-    transform: scale(1.2);
+    transform: scale(1.1);
     cursor: pointer;
   }
 
   @media ${(props) => props.theme.breakpoints.md} {
-    margin-left: ${({ large }) => large ? '16px' : '8px'};
-
+    margin-left: ${({ large }) => (large ? '16px' : '8px')};
   }
   @media ${(props) => props.theme.breakpoints.sm} {
-    margin-left: ${({ large }) => large ? '0' : '8px'};
+    margin-left: ${({ large }) => (large ? '0' : '8px')};
   }
-`
+`;
 
-export const LinkIconImg = styled.div`
-  display: flex;  
-  height: ${({ large }) => large ? '32px' : '24px'};
+export const LinkIconImg = styled.div.withConfig({
+  shouldForwardProp: (prop) => !['large', 'nav'].includes(prop),
+})`
+  display: flex;
+  height: ${({ large }) => (large ? '32px' : '24px')};
 
   @media ${(props) => props.theme.breakpoints.md} {
-    height: ${({ nav }) => nav ? '16px' : '24px'};
+    height: ${({ nav }) => (nav ? '16px' : '24px')};
   }
 
   @media ${(props) => props.theme.breakpoints.sm} {
-    height: ${({ large }) => large ? '32px' : '16px'};
+    height: ${({ large }) => (large ? '32px' : '16px')};
   }
-`
+`;

@@ -1,31 +1,46 @@
-import React from "react";
+import React from 'react';
+import { FiArrowRight, FiFileText, FiMapPin } from 'react-icons/fi';
+import { LuGraduationCap } from 'react-icons/lu';
+import { education, personalInfo } from '../../constants/constants';
+import { SecondaryBtn, SectionText, SectionTitle } from '../../styles/GlobalComponents';
+import Button from '../../styles/GlobalComponents/Button';
+import { ActionGroup, LeftSection, MetaItem, MetaRow, PositioningBadge } from './HeroStyles';
 
-import {
-  Section,
-  SectionText,
-  SectionTitle,
-} from "../../styles/GlobalComponents";
-import Button from "../../styles/GlobalComponents/Button";
-import { LeftSection } from "./HeroStyles";
-
-const Hero = (props) => (
-  <Section row nopadding>
-    <LeftSection>
-      <SectionTitle main center>
-        Hi! I&apos;m Abenezer <br />
-        Welcome to <br />
-        My Personal Portfolio
-      </SectionTitle>
-      <SectionText>
-        👋 Hi, I&apos;m Abenezer — a backend engineer with startup experience, passionate about building scalable systems and crafting solutions that make a real-world impact. I love turning ideas into reliable software that brings lasting value.
-      </SectionText>
+const Hero = () => (
+  <LeftSection>
+    <PositioningBadge>{personalInfo.positioning}</PositioningBadge>
+    <SectionTitle as="h1" main>
+      {personalInfo.name}
+    </SectionTitle>
+    <MetaRow>
+      <MetaItem>
+        <FiMapPin size="1.5rem" aria-hidden="true" />
+        <span>{personalInfo.location}</span>
+      </MetaItem>
+      <MetaItem>
+        <LuGraduationCap size="1.6rem" aria-hidden="true" />
+        <span>
+          {education.degree}, {education.institution} ({education.graduation})
+        </span>
+      </MetaItem>
+    </MetaRow>
+    <SectionText>{personalInfo.summary}</SectionText>
+    <ActionGroup>
       <Button
-        onClick={() => (window.location = "https://pdfhost.io/v/MBBZRyy6AW_Abenezer_Resume_2025-26_AT_NEW")}
+        href={personalInfo.resumeUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        ariaLabel="View Abenezer Tessema's résumé (opens in a new tab)"
       >
-        Learn More
+        <FiFileText size="1.7rem" aria-hidden="true" />
+        <span>View Résumé</span>
       </Button>
-    </LeftSection>
-  </Section>
+      <SecondaryBtn href="#projects">
+        <span>Featured Projects</span>
+        <FiArrowRight size="1.7rem" aria-hidden="true" />
+      </SecondaryBtn>
+    </ActionGroup>
+  </LeftSection>
 );
 
 export default Hero;

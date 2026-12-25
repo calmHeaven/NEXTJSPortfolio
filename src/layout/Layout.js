@@ -1,16 +1,15 @@
-import React from 'react'
+import React from 'react';
+import Footer from '../components/Footer/Footer';
+import Header from '../components/Header/Header';
+import { Container, SkipLink } from './LayoutStyles';
 
-import Footer from '../components/Footer/Footer'
-import Header from '../components/Header/Header'
-import { Container } from './LayoutStyles'
-import {Analytics} from "@vercel/analytics/react";
-
-export const Layout = ({children}) => {
+export const Layout = ({ children }) => {
   return (
     <Container>
-     <Header/>
-     <main>{children}</main> 
-     <Footer/>
+      <SkipLink href="#main-content">Skip to main content</SkipLink>
+      <Header />
+      <main id="main-content">{children}</main>
+      <Footer />
     </Container>
-  )
-}
+  );
+};

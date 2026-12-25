@@ -1,157 +1,152 @@
-
-import styled from 'styled-components'
+import styled from 'styled-components';
 
 export const CarouselContainer = styled.ul`
-  max-width: 1040px;
-  background: #0F1624;
-  padding: 0rem;
-  list-style:none;
+  position: relative;
+  width: 100%;
+  background: transparent;
+  padding: 4px 0 12px;
+  list-style: none;
   display: flex;
-  justify-content: initial;
-
-  margin-bottom: 80px;
-
-  //enable scrollbar
-  overflow-x: scroll;
+  gap: 28px;
+  margin-bottom: 24px;
+  overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   scroll-snap-type: x mandatory;
   touch-action: pan-x;
+  scrollbar-width: none;
 
-  //remove scrollbar
-  scrollbar-width: none;  
-   &::-webkit-scrollbar {
-     display: none;
-   }
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  @media ${(props) => props.theme.breakpoints.md} {
+    gap: 22px;
+    margin-bottom: 20px;
+  }
 
   @media ${(props) => props.theme.breakpoints.sm} {
-    margin-bottom: 8px;
-    margin-left: 0;
+    gap: 18px;
+    margin-bottom: 16px;
   }
-`
-export const CarouselMobileScrollNode = styled.div`
+`;
+
+export const CarouselMobileScrollNode = styled.li`
   display: flex;
-  min-width: ${({ final }) => final ? `120%;` : `min-content` };
-
-  @media ${(props) => props.theme.breakpoints.sm} {
-    display: flex;
-  }
-`
+  flex-shrink: 0;
+  padding-right: ${(props) => (props.$final ? '32px' : '0')};
+`;
 
 export const CarouselItem = styled.div`
-  background: #0F1624;
-  border-radius: 3px;
-  width: 100%;
-  max-width: 196px;
-  margin-left: 32px;
-  min-width: 120px;
-  align-content: start;
+  background: rgba(33, 45, 69, 0.28);
+  border: 1px solid
+    ${(props) => (props.$active ? 'rgba(19, 173, 199, 0.42)' : 'rgba(255, 255, 255, 0.08)')};
+  border-radius: 14px;
+  padding: 18px 20px;
+  width: 220px;
   scroll-snap-align: start;
-  overflow: visible;
   position: relative;
-  height: fit-content;
-  
-  ${(props) => props.active === props.index ? `opacity: 1` : `opacity: 0.5`}; 
+  cursor: pointer;
+  opacity: ${(props) => (props.$active ? 1 : 0.72)};
+  transition: opacity 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+
+  &:hover {
+    opacity: 1;
+    border-color: rgba(19, 173, 199, 0.45);
+    background: rgba(33, 45, 69, 0.48);
+  }
 
   @media ${(props) => props.theme.breakpoints.md} {
-    max-width: 124px;
-    margin-left: 16px;
-    min-width: 100px;
+    width: 205px;
+    padding: 16px 18px;
   }
-  
-  @media ${(props) => props.theme.breakpoints.sm} {
-    margin-left: 32px;
-    min-width: 120px;
-    background: #0F1624;
-    padding: 4px;
-  }
-`
 
-export const CarouselItemTitle = styled.h4`
-  font-weight: bold;
-  font-size: 24px;
-  line-height: 32px;
-  letter-spacing: 0.42em;
+  @media ${(props) => props.theme.breakpoints.sm} {
+    width: 196px;
+    padding: 16px;
+  }
+`;
+
+export const CarouselItemTitle = styled.h3`
   display: flex;
-  /* This gradient is different due to the size of the Title container, it must transition sooner to be visible on the text */
-  background: linear-gradient(121.57deg, #FFFFFF 10%, rgba(255, 255, 255, 0.66) 30.15%);
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 10px;
+`;
+
+export const CarouselItemYearRow = styled.span`
+  display: flex;
+  align-items: center;
+  font-weight: 800;
+  font-size: 2.2rem;
+  line-height: 1.25;
+  letter-spacing: 0.02em;
+  background: linear-gradient(121.57deg, #ffffff 10%, rgba(255, 255, 255, 0.68) 65%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  margin-bottom: 8px;
 
-  @media ${(props) => props.theme.breakpoints.md} {
-    font-size: 20px;
-    line-height: 28px;
-    margin-bottom: 4px;
-  }
-  
   @media ${(props) => props.theme.breakpoints.sm} {
-    font-size: 16px;
-    line-height: 24px;
+    font-size: 1.95rem;
   }
-`
+`;
+
+export const CarouselItemMonth = styled.span`
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #9cc9e3;
+`;
+
 export const CarouselItemImg = styled.svg`
-  margin-left: 21px;
-  -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,1), rgba(0,0,0,0));
+  margin-left: 14px;
+  -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 1), rgba(0, 0, 0, 0));
+  mask-image: linear-gradient(to right, rgba(0, 0, 0, 1), rgba(0, 0, 0, 0));
   width: 100%;
-
+  flex: 1;
   display: block;
-
-  @media ${(props) => props.theme.breakpoints.sm} {
-    -webkit-mask-image: none;
-    margin-left: 16px;
-    overflow: visible;
-    display: block;
-  }
-`
+`;
 
 export const CarouselItemText = styled.p`
-  font-size: 14px;
-  line-height: 22px;
-  letter-spacing: 0.02em;
-  color: rgba(255, 255, 255, 0.75);
-  padding-right: 16px;
+  font-size: 1.42rem;
+  line-height: 1.6;
+  color: ${(props) => props.theme.colors.textSecondary};
 
-  @media ${(props) => props.theme.breakpoints.md} {
-    font-size: 12px;
-    line-height: 18px;
-    padding-right: 32px;
-  }
   @media ${(props) => props.theme.breakpoints.sm} {
-    font-size: 10px;
-    line-height: 16px;
-    padding-right: 0;
+    font-size: 1.36rem;
+    line-height: 1.55;
   }
-`
+`;
+
 export const CarouselButtons = styled.div`
-  width: 288px;
-  visibility: visible;
   display: flex;
-  margin-bottom: 48px;
-
-  @media ${(props) => props.theme.breakpoints.sm} {
-    margin-bottom: 48px;
-  }
-`
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+`;
 
 export const CarouselButton = styled.button`
   box-sizing: border-box;
   background: none;
-  padding: 4px;
+  padding: 8px 6px;
   border: none;
   cursor: pointer;
-  margin-right: 4px;
-  opacity: ${(props) => props.active === props.index ? `1` : `.33`};
-  transform: ${(props) => props.active === props.index ? `scale(1.6)` : `scale(1)`};
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: ${(props) => (props.$active ? 1 : 0.4)};
+  transition: opacity 0.2s ease, transform 0.2s ease;
 
-  &:focus {
-    outline: none;
+  &:hover {
+    opacity: 0.9;
   }
-`
+`;
 
-export const CarouselButtonDot = styled.div`
-  background-color: white;
-  border-radius: 10px;
-  margin: auto;
-  width: 3px;
-  height: 3px;
-`
+export const CarouselButtonDot = styled.span`
+  background: ${(props) =>
+    props.$active ? 'linear-gradient(90deg, #13ADC7 0%, #945DD6 100%)' : '#ffffff'};
+  border-radius: 999px;
+  width: ${(props) => (props.$active ? '18px' : '6px')};
+  height: 6px;
+  display: block;
+  transition: width 0.25s ease, background 0.25s ease;
+`;

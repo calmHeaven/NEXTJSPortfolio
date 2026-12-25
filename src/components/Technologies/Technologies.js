@@ -1,71 +1,75 @@
 import React from 'react';
-import { DiFirebase, DiPostgresql, DiReact} from 'react-icons/di';
-import { SiNextdotjs, SiSpring, SiSpringboot } from "react-icons/si";
-import { CiCloud } from "react-icons/ci";
-import { VscSourceControl } from "react-icons/vsc";
-import { Section, SectionDivider, SectionText, SectionTitle } from '../../styles/GlobalComponents';
-import { List, ListContainer, ListItem, ListParagraph, ListTitle } from './TechnologiesStyles';
-import {backend, frontend, database, tools} from '../../constants/constants';
-const Technologies = () => (
-  <Section id="tech">
-    <SectionDivider />
-    <SectionTitle>Technologies</SectionTitle>
-    <br/>
-    <SectionText>
-      I have worked with various cutting age technologies in the web development
-      industries. I especially love working with Spring in the Backend. Although
-      I have grown to love the Frontend of the Stack.
-    </SectionText>
-    <List>
-      <ListItem>
-        <SiSpring size="4rem"/>
-        <ListContainer>
-          <ListTitle>Backend</ListTitle>
-          <ListParagraph>
-            Experience with <br />
-            {backend.map((p,i)=>(
-                <>{p} <br/></>
-            ))}
+import {
+  FiCloud,
+  FiCode,
+  FiCpu,
+  FiDatabase,
+  FiGitBranch,
+  FiLayout,
+  FiServer,
+  FiShield,
+} from 'react-icons/fi';
+import { skillCategories } from '../../constants/constants';
+import {
+  Section,
+  SectionDivider,
+  SectionHeader,
+  SectionText,
+  SectionTitle,
+} from '../../styles/GlobalComponents';
+import {
+  CategoryCard,
+  CategoryHeader,
+  CategoryIcon,
+  CategoryTitle,
+  SkillPill,
+  SkillPillList,
+  SkillsGrid,
+} from './TechnologiesStyles';
 
-          </ListParagraph>
-        </ListContainer>
-      </ListItem>
-      <ListItem>
-        <SiNextdotjs size="4rem" />
-        <ListContainer>
-          <ListTitle>Frontend</ListTitle>
-          <ListParagraph>
-            Experience with <br />
-            {frontend.map((p,i)=>(
-                <>{p} <br/></>
-            ))}
-          </ListParagraph>
-        </ListContainer>
-      </ListItem>
-      <ListItem>
-        <DiPostgresql size="4rem" />
-        <ListContainer>
-          <ListTitle>Database</ListTitle>
-          <ListParagraph>
-            Experience with <br />
-            {database.map((p,i)=>(
-                <>{p} <br/></>
-            ))}
-          </ListParagraph>
-        </ListContainer>
-      </ListItem> <ListItem>
-        <VscSourceControl size="4rem" />
-        <ListContainer>
-          <ListTitle>Developer Tools</ListTitle>
-          <ListParagraph>
-            Experience with <br />
-            {tools.map((p,i)=>(
-                <>{p} <br/></>
-            ))}
-          </ListParagraph>
-        </ListContainer>
-      </ListItem>
-    </List>
+const CATEGORY_ICONS = {
+  languages: FiCode,
+  backend: FiServer,
+  frontend: FiLayout,
+  databases: FiDatabase,
+  'cloud-devops': FiCloud,
+  'security-testing': FiShield,
+  'ai-development': FiCpu,
+  'engineering-practices': FiGitBranch,
+};
+
+const Technologies = () => (
+  <Section id="skills">
+    <SectionHeader>
+      <SectionDivider />
+      <SectionTitle>Technical Skills</SectionTitle>
+      <SectionText>
+        Core languages, frameworks, infrastructure, security tooling, and engineering practices
+        applied across academic and industry software projects.
+      </SectionText>
+    </SectionHeader>
+
+    <SkillsGrid>
+      {skillCategories.map((category) => {
+        const IconComponent = CATEGORY_ICONS[category.id] || FiCode;
+        return (
+          <CategoryCard key={category.id}>
+            <CategoryHeader>
+              <CategoryIcon aria-hidden="true">
+                <IconComponent size="1.8rem" />
+              </CategoryIcon>
+              <CategoryTitle>{category.title}</CategoryTitle>
+            </CategoryHeader>
+
+            <SkillPillList aria-label={category.title}>
+              {category.skills.map((skill) => (
+                <SkillPill key={skill}>{skill}</SkillPill>
+              ))}
+            </SkillPillList>
+          </CategoryCard>
+        );
+      })}
+    </SkillsGrid>
   </Section>
 );
 

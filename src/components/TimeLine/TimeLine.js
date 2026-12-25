@@ -1,5 +1,12 @@
-import React, { useState, useRef, useEffect } from "react";
-
+import React, { useEffect, useRef, useState } from 'react';
+import { TimeLineData } from '../../constants/constants';
+import {
+  Section,
+  SectionDivider,
+  SectionHeader,
+  SectionText,
+  SectionTitle,
+} from '../../styles/GlobalComponents';
 import {
   CarouselButton,
   CarouselButtonDot,
@@ -7,54 +14,61 @@ import {
   CarouselContainer,
   CarouselItem,
   CarouselItemImg,
+  CarouselItemMonth,
   CarouselItemText,
   CarouselItemTitle,
+  CarouselItemYearRow,
   CarouselMobileScrollNode,
-} from "./TimeLineStyles";
-import {
-  Section,
-  SectionDivider,
-  SectionText,
-  SectionTitle,
-} from "../../styles/GlobalComponents";
-import { TimeLineData } from "../../constants/constants";
+} from './TimeLineStyles';
 
 const TOTAL_CAROUSEL_COUNT = TimeLineData.length;
 
 const Timeline = () => {
   const [activeItem, setActiveItem] = useState(0);
-  const carouselRef = useRef();
+  const carouselRef = useRef(null);
 
   const scroll = (node, left) => {
-    return node.scrollTo({ left, behavior: 'smooth' });
-  }
+    if (!node) return;
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    node.scrollTo({ left, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+  };
 
   const handleClick = (e, i) => {
     e.preventDefault();
 
     if (carouselRef.current) {
-      const itemWidth = carouselRef.current.scrollWidth / TimeLineData.length;
-      const scrollLeft = Math.floor(itemWidth * i);
-
-      scroll(carouselRef.current, scrollLeft);
+      const itemNode = carouselRef.current.querySelector(`#carousel__item-${i}`);
+      if (itemNode) {
+        const scrollLeft = itemNode.offsetLeft;
+        scroll(carouselRef.current, scrollLeft);
+        setActiveItem(i);
+      }
     }
   };
 
   const handleScroll = () => {
     if (carouselRef.current) {
-      const itemWidth = carouselRef.current.scrollWidth / TimeLineData.length;
-      const index = Math.round(carouselRef.current.scrollLeft / itemWidth);
-
+      const container = carouselRef.current;
+      const maxScroll = container.scrollWidth - container.clientWidth;
+      if (maxScroll <= 0) {
+        setActiveItem(0);
+        return;
+      }
+      const progress = container.scrollLeft / maxScroll;
+      const index = Math.min(
+        TOTAL_CAROUSEL_COUNT - 1,
+        Math.max(0, Math.round(progress * (TOTAL_CAROUSEL_COUNT - 1)))
+      );
       setActiveItem(index);
     }
-  }
+  };
 
-  // snap back to beginning of scroll when window is resized
-  // avoids a bug where content is covered up if coming from smaller screen
   useEffect(() => {
     const handleResize = () => {
       scroll(carouselRef.current, 0);
-    }
+    };
 
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
@@ -62,83 +76,89 @@ const Timeline = () => {
 
   return (
     <Section id="about">
-      <SectionTitle>About me</SectionTitle>
-      <SectionText>
-        I am Junior Computer Science student at the University of Winnipeg with a
-        hunger to learn and become better than I was the previous day.
-      </SectionText>
+      <SectionHeader>
+        <SectionDivider colorAlt />
+        <SectionTitle>My Journey</SectionTitle>
+        <SectionText>
+          An upcoming Computer Science graduate at the University of Winnipeg driven by continuous
+          improvement — from building my first web apps to leading microservices architectures and
+          AI-enabled development workflows.
+        </SectionText>
+      </SectionHeader>
 
-      <CarouselContainer ref={carouselRef} onScroll={handleScroll}>
-        <>
-          {TimeLineData.map((item, index) => (
+      <CarouselContainer
+        ref={carouselRef}
+        onScroll={handleScroll}
+        aria-label="Career and learning timeline"
+      >
+        {TimeLineData.map((item, index) => {
+          const gradientId = `timeline_linear_${index}`;
+          return (
             <CarouselMobileScrollNode
-              key={index}
-              final={index === TOTAL_CAROUSEL_COUNT - 1}
+              key={`${item.year}-${item.month}`}
+              $final={index === TOTAL_CAROUSEL_COUNT - 1}
             >
               <CarouselItem
-                index={index}
                 id={`carousel__item-${index}`}
-                active={activeItem}
+                $active={activeItem === index}
                 onClick={(e) => handleClick(e, index)}
-
               >
                 <CarouselItemTitle>
-                  {item.year}
-                  <br />
-                  {item.month}
-                  <CarouselItemImg
-                    width="208"
-                    height="6"
-                    viewBox="0 0 208 6"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path
-                      fillRule="evenodd"
-                      clipRule="evenodd"
-                      d="M2.5 5.5C3.88071 5.5 5 4.38071 5 3V3.5L208 3.50002V2.50002L5 2.5V3C5 1.61929 3.88071 0.5 2.5 0.5C1.11929 0.5 0 1.61929 0 3C0 4.38071 1.11929 5.5 2.5 5.5Z"
-                      fill="url(#paint0_linear)"
-                      fillOpacity="0.33"
-                    />
-                    <defs>
-                      <linearGradient
-                        id="paint0_linear"
-                        x1="-4.30412e-10"
-                        y1="0.5"
-                        x2="208"
-                        y2="0.500295"
-                        gradientUnits="userSpaceOnUse"
-                      >
-                        <stop stopColor="white" />
-                        <stop
-                          offset="0.79478"
-                          stopColor="white"
-                          stopOpacity="0"
-                        />
-                      </linearGradient>
-                    </defs>
-                  </CarouselItemImg>
+                  <CarouselItemYearRow>
+                    <span>{item.year}</span>
+                    <CarouselItemImg
+                      width="208"
+                      height="6"
+                      viewBox="0 0 208 6"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                      aria-hidden="true"
+                    >
+                      <path
+                        fillRule="evenodd"
+                        clipRule="evenodd"
+                        d="M2.5 5.5C3.88071 5.5 5 4.38071 5 3V3.5L208 3.50002V2.50002L5 2.5V3C5 1.61929 3.88071 0.5 2.5 0.5C1.11929 0.5 0 1.61929 0 3C0 4.38071 1.11929 5.5 2.5 5.5Z"
+                        fill={`url(#${gradientId})`}
+                        fillOpacity="0.45"
+                      />
+                      <defs>
+                        <linearGradient
+                          id={gradientId}
+                          x1="0"
+                          y1="0.5"
+                          x2="208"
+                          y2="0.500295"
+                          gradientUnits="userSpaceOnUse"
+                        >
+                          <stop stopColor="#13ADC7" />
+                          <stop offset="0.82" stopColor="#945DD6" stopOpacity="0" />
+                        </linearGradient>
+                      </defs>
+                    </CarouselItemImg>
+                  </CarouselItemYearRow>
+                  <CarouselItemMonth>{item.month}</CarouselItemMonth>
                 </CarouselItemTitle>
                 <CarouselItemText>{item.text}</CarouselItemText>
               </CarouselItem>
             </CarouselMobileScrollNode>
-          ))}
-        </>
+          );
+        })}
       </CarouselContainer>
-      <CarouselButtons>
+
+      <CarouselButtons role="group" aria-label="Timeline navigation controls">
         {TimeLineData.map((item, index) => (
           <CarouselButton
-            key={index}
-            index={index}
-            active={activeItem}
+            key={`${item.year}-${item.month}-btn`}
+            $active={activeItem === index}
             onClick={(e) => handleClick(e, index)}
             type="button"
+            aria-label={`Scroll to ${item.month} ${item.year}`}
+            aria-current={activeItem === index ? 'true' : undefined}
           >
-            <CarouselButtonDot active={activeItem} />
+            <CarouselButtonDot $active={activeItem === index} />
           </CarouselButton>
         ))}
       </CarouselButtons>
-      <SectionDivider />
     </Section>
   );
 };
